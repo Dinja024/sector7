@@ -633,7 +633,7 @@
     <div class="menu-panel" style="width:min(580px, 94vw);">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div>
-          <div class="brand-tag" id="buy-time-tag">ARMORY // BUY TIME: 30s</div>
+          <div class="brand-tag" id="buy-time-tag">ARMORY // BUY TIME: 15s</div>
           <h2 class="menu-title" style="font-size:24px; margin-bottom:0;">BUY MENU</h2>
         </div>
         <div style="text-align:right;">
@@ -756,7 +756,7 @@
       <div class="mode-grid">
         <button class="mode-chip selected" id="mode-round" data-mode="round">
           <div class="mode-chip-title">Tactical 5v5</div>
-          <div class="mode-chip-sub">Best of 5 rounds • 30s Buy Phase</div>
+          <div class="mode-chip-sub">Best of 5 rounds • 15s Buy Phase</div>
         </button>
         <button class="mode-chip" id="mode-dm" data-mode="deathmatch">
           <div class="mode-chip-title">5v5 Deathmatch</div>
@@ -872,7 +872,7 @@
         <div><span class="key-cap">1 / 2 / SCROLL</span> Weapons</div>
         <div><span class="key-cap">4 / 5 / 6</span> Frag / Flash / Smoke</div>
         <div><span class="key-cap">G</span> Quick Throw Grenade</div>
-        <div><span class="key-cap">B</span> Open Buy Menu (30s)</div>
+        <div><span class="key-cap">B</span> Open Buy Menu (15s)</div>
         <div><span class="key-cap">TAB</span> Scoreboard</div>
         <div><span class="key-cap">LMB / Q / E</span> Spectate Switch</div>
         <div><span class="key-cap">P / ESC</span> Pause Menu</div>
@@ -2643,7 +2643,7 @@
   let roundOverCooldown = 0;
   let dmTimer = 180;
   const ROUNDS_TO_WIN = 3;
-  let buyTimeLeft = 30;
+  let buyTimeLeft = 15;
 
   const hudEl = document.getElementById('hud');
   const scoreboardEl = document.getElementById('scoreboard');
@@ -2755,10 +2755,10 @@
     resetPlayerForSpawn();
     bots.forEach(b => spawnBot(b, b.slot));
     roundTimer = 90;
-    buyTimeLeft = 30;
-    freezeTimer = 30.0;
+    buyTimeLeft = 15;
+    freezeTimer = 15.0;
     roundOverCooldown = 0;
-    showBanner(`ROUND ${roundNum} — BUY PHASE`, 'FROZEN FOR 30s • PRESS [B] TO BUY GEAR', '#4ade80', 3.2);
+    showBanner(`ROUND ${roundNum} — BUY PHASE`, 'FROZEN FOR 15s • PRESS [B] TO BUY GEAR', '#4ade80', 3.2);
   }
 
   function startMatch() {
@@ -3967,7 +3967,7 @@
       btTag.textContent = `ARMORY // BUY TIME: ${Math.ceil(buyTimeLeft)}s`;
       btTag.style.color = '#4ade80';
     } else {
-      btTag.textContent = 'ARMORY // BUY TIME EXPIRED (30s LIMIT)';
+      btTag.textContent = 'ARMORY // BUY TIME EXPIRED (15s LIMIT)';
       btTag.style.color = '#fb7185';
     }
     const costs = { mp5: 1500, shotgun: 1850, ak47: 2700, m4a1: 2900, awp: 4200, usp: 200, kevlar: 650, helmet: 350, frag: 300, flash: 200, smoke: 300 };
