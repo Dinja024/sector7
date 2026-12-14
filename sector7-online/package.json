@@ -1,0 +1,16 @@
+{
+  "name": "sector7-online",
+  "version": "1.0.0",
+  "description": "SECTOR-7 Tactical FPS — Hosted Online Multiplayer Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
